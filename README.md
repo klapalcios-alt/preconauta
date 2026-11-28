@@ -159,6 +159,7 @@ Isso evita publicar a chave da API e tambem evita expor o cache bruto em `data/r
 - `unmapped_decks.csv` inclui: `tid`, `tournament_name`, `start_date`, `player_name`, `deck_url`.
 - `Team_map_2x2.csv` normaliza duplas e decks em eventos 2x2.
 - Para importar planilha manual 2x2: `python scripts/import_team_map_2x2.py "C:\caminho\planilha.xlsx"`.
+- `banidos.json` guarda bans permanentes por liga (`{"presencial": {"Deck": "AAAA-MM-DD"}}`): o deck continua banido mesmo se o win rate cair depois, com o status congelado nas partidas anteriores a data.
 - `deck_aliases.json` permite mapear apelidos de deck/comandante para o nome oficial do `Deck_map.csv`.
 
 ## Handoff para outra IA

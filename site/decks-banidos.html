@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
@@ -343,6 +343,30 @@
               ? deck.ban_rule
               : `${rule.minMatches}+ jogos e ${rule.label}+ WR`,
         };
+      }
+
+      // Bans permanentes (banidos.json no backend): status congelado na data do ban.
+      function mapFixedBans(data) {
+        return (Array.isArray(data?.banned_decks) ? data.banned_decks : []).map((row) => ({
+          deckName: row.deck_name_en || row.deck_name_pt || row.deck_key || "N/D",
+          colecao: row.colecao || "N/D",
+          deck_url: row.deck_url || null,
+          partidas_jogadas: Number(row.partidas_jogadas || 0),
+          vitorias: Number(row.vitorias || 0),
+          empates: Number(row.empates || 0),
+          derrotas: Number(row.derrotas || 0),
+          win_rate: Number(row.win_rate || 0),
+          jogadores_unicos: Number(row.jogadores_unicos || 0),
+          eventos: Number(row.eventos || 0),
+          is_banned: true,
+          banido_desde: row.banido_desde || null,
+        }));
+      }
+
+      function mergeBans(computed, fixed) {
+        const byName = new Map(computed.map((d) => [d.deckName, d]));
+        fixed.forEach((d) => byName.set(d.deckName, d));
+        return Array.from(byName.values()).sort((a, b) => b.partidas_jogadas - a.partidas_jogadas);
       }
 
       const BAN_RULE = getBanRuleForLeague(LEAGUE);
@@ -766,6 +790,7 @@
       function LeagueDecks() {
         const [decks, setDecks] = useState([]);
         const [matchesData, setMatchesData] = useState([]);
+        const [fixedBans, setFixedBans] = useState([]);
         const [updatedAt, setUpdatedAt] = useState(null);
         const [searchTerm, setSearchTerm] = useState("");
         const [loading, setLoading] = useState(true);
@@ -785,6 +810,7 @@
               const data = await fetchSiteData();
               const matches = Array.isArray(data.matches) ? data.matches : [];
               setMatchesData(matches);
+              setFixedBans(mapFixedBans(data));
               const list = buildDeckStats(data);
 
               if (!list.length) {
@@ -849,15 +875,13 @@
           return Number.isNaN(cutoff.getTime()) ? null : cutoff;
         }, [latestLeagueDate]);
         const bannedDecks = useMemo(() => {
-          if (!banCutoffDate || !matchesData.length) return [];
+          if (!banCutoffDate || !matchesData.length) return mergeBans([], fixedBans);
           const historicalMatches = matchesData.filter((m) => {
             const d = parseDateYYYYMMDD(m?.start_date);
             return d && d < banCutoffDate;
           });
-          return buildDeckStatsFromMatches(historicalMatches)
-            .filter((d) => d.is_banned)
-            .sort((a, b) => b.partidas_jogadas - a.partidas_jogadas);
-        }, [matchesData, banCutoffDate]);
+          return mergeBans(buildDeckStatsFromMatches(historicalMatches).filter((d) => d.is_banned), fixedBans);
+        }, [matchesData, banCutoffDate, fixedBans]);
 
         const totalPages = Math.max(1, Math.ceil(sortedDecks.length / pageSize));
 
@@ -965,6 +989,11 @@
                                 <DeckCell name={deck.deckName} url={deck.deck_url} />
                               </div>
                               <div className="text-xs text-slate-500">{deck.colecao || "N/D"}</div>
+                              {deck.banido_desde && (
+                                <div className="text-xs text-amber-300/80">
+                                  Banido desde {formatPtBR(parseDateYYYYMMDD(deck.banido_desde))}
+                                </div>
+                              )}
                             </div>
                             <div className="text-right text-xs text-slate-500">
                               <div>Partidas {deck.partidas_jogadas}</div>

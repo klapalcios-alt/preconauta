@@ -25,6 +25,7 @@ DEFAULT_LEAGUE = "presencial"
 TEAM_MAP_2X2_PATH = "Team_map_2x2.csv"
 DECK_MAP_PATH = "Deck_map.csv"
 DECK_ALIASES_PATH = "deck_aliases.json"
+FIXED_BANS_PATH = "banidos.json"
 TOPDECK_MAX_RETRIES = 5
 TOPDECK_BASE_BACKOFF_SECONDS = 1.5
 TOPDECK_MAX_BACKOFF_SECONDS = 45.0
@@ -1308,6 +1309,41 @@ def compute_quarterly_points(
     return total(df[df["kept"]])
 
 
+def apply_fixed_bans(
+    deck_stats_df: pd.DataFrame, matches_df: pd.DataFrame, league_type: str, path: str = FIXED_BANS_PATH
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """
+    Bans permanentes de banidos.json ({"liga": {"Deck": "AAAA-MM-DD"}}): o deck continua banido mesmo
+    que o win rate caia depois. As estatisticas do ban ficam congeladas nas partidas anteriores a data.
+    Retorna (deck_stats com is_banned=True nesses decks, tabela dos bans fixos).
+    """
+    cols = [*DECK_STATS_COLS, "banido_desde"]
+    fixed = {}
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8-sig") as f:
+            fixed = (json.load(f) or {}).get(league_type) or {}
+    if not fixed or matches_df.empty:
+        return deck_stats_df, pd.DataFrame(columns=cols)
+
+    rows = []
+    for deck_name, since in fixed.items():
+        stats = compute_deck_stats_from_matches(
+            matches_df[matches_df["start_date"].astype(str) < str(since)], league_type=league_type
+        )
+        key = normalize_lookup_key(deck_name)
+        names = stats[["deck_key", "deck_name_pt", "deck_name_en"]].map(normalize_lookup_key)
+        hit = stats[(names == key).any(axis=1)]
+        if hit.empty:
+            print(f"Aviso: ban fixo '{deck_name}' ({league_type}) sem partidas antes de {since}; ignorado.")
+            continue
+        rows.append({**hit.iloc[0].to_dict(), "is_banned": True, "banido_desde": since})
+
+    fixed_df = pd.DataFrame(rows, columns=cols)
+    out = deck_stats_df.copy()
+    out.loc[out["deck_key"].isin(fixed_df["deck_key"]), "is_banned"] = True
+    return out, fixed_df
+
+
 def add_event_counts(league: pd.DataFrame, scores: pd.DataFrame, key_col: str = "player_name") -> pd.DataFrame:
     if scores.empty:
         league["eventos"] = 0
@@ -1549,7 +1585,9 @@ def process_two_by_two(league_type, out_dir, df, tables_df, matches_df, team_map
         missing_deck_rows,
         columns=["tid", "tournament_name", "start_date", "team_name", "raw_team", "player_name", "slot", "deck"],
     )
-    deck_stats_df = compute_deck_stats_from_matches(player_matches_df, league_type=league_type)
+    deck_stats_df, fixed_bans_df = apply_fixed_bans(
+        compute_deck_stats_from_matches(player_matches_df, league_type=league_type), player_matches_df, league_type
+    )
 
     write_outputs(
         out_dir,
@@ -1588,6 +1626,7 @@ def process_two_by_two(league_type, out_dir, df, tables_df, matches_df, team_map
             "team_league_table": team_league.to_dict(orient="records"),
             "team_player_map": team_map_df.to_dict(orient="records"),
             "deck_stats": deck_stats_df.to_dict(orient="records"),
+            "banned_decks": fixed_bans_df.to_dict(orient="records"),
             "player_aliases": aliases,
         },
     )
@@ -1706,7 +1745,9 @@ def process_single(league_type, out_dir, df, tables_df, matches_df, ctx, deck_ma
         deck_key = deck_key.astype("string").str.strip()
         matches_df["deck_key"] = deck_key.mask(deck_key.eq("")).fillna(matches_df["deck_url"])
     league["deck_principal"] = league["player_name"].map(compute_main_decks(matches_df).get)
-    deck_stats_df = compute_deck_stats_from_matches(matches_df, league_type=league_type)
+    deck_stats_df, fixed_bans_df = apply_fixed_bans(
+        compute_deck_stats_from_matches(matches_df, league_type=league_type), matches_df, league_type
+    )
 
     csvs.update({"monthly_best.csv": monthly_best, "league_table.csv": league, "deck_stats.csv": deck_stats_df})
     write_outputs(
@@ -1721,6 +1762,7 @@ def process_single(league_type, out_dir, df, tables_df, matches_df, ctx, deck_ma
             "monthly_best": monthly_best.to_dict(orient="records"),
             "league_table": league.to_dict(orient="records"),
             "deck_stats": deck_stats_df.to_dict(orient="records"),
+            "banned_decks": fixed_bans_df.to_dict(orient="records"),
             "player_aliases": aliases,
         },
     )
