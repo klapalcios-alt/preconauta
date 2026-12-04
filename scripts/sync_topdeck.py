@@ -26,6 +26,7 @@ TEAM_MAP_2X2_PATH = "Team_map_2x2.csv"
 DECK_MAP_PATH = "Deck_map.csv"
 DECK_ALIASES_PATH = "deck_aliases.json"
 FIXED_BANS_PATH = "banidos.json"
+MANUAL_EVENTS_DIR = "manual_events"
 TOPDECK_MAX_RETRIES = 5
 TOPDECK_BASE_BACKOFF_SECONDS = 1.5
 TOPDECK_MAX_BACKOFF_SECONDS = 45.0
@@ -229,6 +230,13 @@ def load_event_data(tid: str, raw_path: str, offline_mode: bool, use_cache: bool
     def write_raw(payload):
         with open(raw_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    # Evento registrado a mao (TopDeck indisponivel): manual_events/<tid>.json, no formato da TopDeck.
+    manual_path = os.path.join(MANUAL_EVENTS_DIR, f"{tid}.json")
+    if os.path.exists(manual_path):
+        with open(manual_path, "r", encoding="utf-8-sig") as f:
+            print(f"Evento manual carregado de {manual_path}.")
+            return json.load(f)
 
     if offline_mode or (use_cache and os.path.exists(raw_path)):
         if not os.path.exists(raw_path):
@@ -1318,6 +1326,7 @@ def apply_fixed_bans(
     Retorna (deck_stats com is_banned=True nesses decks, tabela dos bans fixos).
     """
     cols = [*DECK_STATS_COLS, "banido_desde"]
+    deck_stats_df = add_ban_dates(deck_stats_df, matches_df, league_type)
     fixed = {}
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8-sig") as f:
@@ -1340,8 +1349,35 @@ def apply_fixed_bans(
 
     fixed_df = pd.DataFrame(rows, columns=cols)
     out = deck_stats_df.copy()
-    out.loc[out["deck_key"].isin(fixed_df["deck_key"]), "is_banned"] = True
+    for row in fixed_df.itertuples(index=False):
+        out.loc[out["deck_key"] == row.deck_key, ["is_banned", "banido_desde"]] = [True, row.banido_desde]
     return out, fixed_df
+
+
+def add_ban_dates(deck_stats_df: pd.DataFrame, matches_df: pd.DataFrame, league_type: str) -> pd.DataFrame:
+    """
+    Coluna banido_desde: virada de mes (AAAA-MM-01) a partir da qual o deck esta banido sem interrupcao.
+    O ban entra na virada do mes, contando as partidas jogadas antes dela.
+    """
+    out = deck_stats_df.copy()
+    out["banido_desde"] = None
+    dates = pd.to_datetime(matches_df.get("start_date"), errors="coerce") if not matches_df.empty else None
+    if out.empty or dates is None or dates.isna().all():
+        return out
+
+    first, last = dates.min(), dates.max()
+    boundary = pd.Timestamp(first.year, first.month, 1) + pd.DateOffset(months=1)
+    end = pd.Timestamp(last.year, last.month, 1) + pd.DateOffset(months=1)
+    since = {}
+    while boundary <= end:
+        stats = compute_deck_stats_from_matches(matches_df[dates < boundary], league_type=league_type)
+        banned = set(stats.loc[stats["is_banned"].astype(bool), "deck_key"]) if not stats.empty else set()
+        since = {k: since.get(k, boundary.strftime("%Y-%m-%d")) for k in banned}
+        boundary += pd.DateOffset(months=1)
+
+    banned_now = out["is_banned"].astype(bool)
+    out.loc[banned_now, "banido_desde"] = out.loc[banned_now, "deck_key"].map(since)
+    return out
 
 
 def add_event_counts(league: pd.DataFrame, scores: pd.DataFrame, key_col: str = "player_name") -> pd.DataFrame:
@@ -1473,7 +1509,8 @@ def parse_event(tid: str, data: dict, aliases: dict, deck_map: dict, offline_mod
                     "month": mkey,
                     "round": round_no,
                     "table": table_no,
-                    "status": status,
+                    # Eventos manuais podem informar o resultado por jogador (ex.: empate parcial na mesa).
+                    "status": p.get("status", status),
                     "winner_id": winner_id,
                     "winner_name": winner_name,
                     "player_id": pid,

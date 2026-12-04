@@ -1,0 +1,205 @@
+{
+  "TID": "liga-mesao-online-s4-e5",
+  "tournamentName": "Liga Mesão Online S4-E5",
+  "startDate": 1796299200,
+  "manual": true,
+  "observacao": "Registrado manualmente: TopDeck indisponivel no dia do evento (03/12/2026).",
+  "standings": [
+    {
+      "name": "Arthur Alves Sartori",
+      "id": "p1",
+      "standing": 1,
+      "points": 4,
+      "winRate": 0.5,
+      "opponentWinRate": 0.2,
+      "decklist": "https://moxfield.com/decks/g9rcUGSiR02aO2Ozof0rNA"
+    },
+    {
+      "name": "Carbeauty",
+      "id": "p2",
+      "standing": 2,
+      "points": 3,
+      "winRate": 0.5,
+      "opponentWinRate": 0.26,
+      "decklist": "https://moxfield.com/decks/Fh99bHrQZ0KLu34C2JXu5w"
+    },
+    {
+      "name": "Willian Tadao Kitagaki",
+      "id": "p3",
+      "standing": 2,
+      "points": 3,
+      "winRate": 0.5,
+      "opponentWinRate": 0.26,
+      "decklist": "https://moxfield.com/decks/t7xwVLf9aU-o3qTEixtOfw"
+    },
+    {
+      "name": "Marcos Sartori",
+      "id": "p4",
+      "standing": 4,
+      "points": 1,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133,
+      "decklist": "https://moxfield.com/decks/ZjBxTiLjEkmaQ9mhgSaOZA"
+    },
+    {
+      "name": "Adailton Souza",
+      "id": "p5",
+      "standing": 5,
+      "points": 1,
+      "winRate": 0.0,
+      "opponentWinRate": 0.2933,
+      "decklist": "https://moxfield.com/decks/igKb7qATmkmYaX3M7hB4Sg"
+    },
+    {
+      "name": "ERICK PROTAZIO DOMINGUES",
+      "id": "p6",
+      "standing": 6,
+      "points": 0,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133,
+      "decklist": "https://moxfield.com/decks/ht3IDMDxnU2VOMi7MAhtFg"
+    },
+    {
+      "name": "Fernando Boone da Fonseca",
+      "id": "p7",
+      "standing": 6,
+      "points": 0,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133,
+      "decklist": "https://moxfield.com/decks/bZRE5zbegUGpfdrIdx8-UQ"
+    },
+    {
+      "name": "Borini",
+      "id": "p8",
+      "standing": 6,
+      "points": 0,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133,
+      "decklist": "https://moxfield.com/decks/GqSQ24NIJkq-144dkab-HQ"
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "tables": [
+        {
+          "table": 1,
+          "status": "Completed",
+          "winner_id": null,
+          "winner": null,
+          "players": [
+            {
+              "name": "Arthur Alves Sartori",
+              "id": "p1",
+              "status": "Draw"
+            },
+            {
+              "name": "Adailton Souza",
+              "id": "p5",
+              "status": "Draw"
+            },
+            {
+              "name": "Marcos Sartori",
+              "id": "p4",
+              "status": "Draw"
+            },
+            {
+              "name": "ERICK PROTAZIO DOMINGUES",
+              "id": "p6",
+              "status": "Completed"
+            }
+          ]
+        },
+        {
+          "table": 2,
+          "status": "Completed",
+          "winner_id": "p3",
+          "winner": "Willian Tadao Kitagaki",
+          "players": [
+            {
+              "name": "Willian Tadao Kitagaki",
+              "id": "p3",
+              "status": "Completed"
+            },
+            {
+              "name": "Carbeauty",
+              "id": "p2",
+              "status": "Completed"
+            },
+            {
+              "name": "Fernando Boone da Fonseca",
+              "id": "p7",
+              "status": "Completed"
+            },
+            {
+              "name": "Borini",
+              "id": "p8",
+              "status": "Completed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "tables": [
+        {
+          "table": 1,
+          "status": "Completed",
+          "winner_id": "p2",
+          "winner": "Carbeauty",
+          "players": [
+            {
+              "name": "Carbeauty",
+              "id": "p2",
+              "status": "Completed"
+            },
+            {
+              "name": "Marcos Sartori",
+              "id": "p4",
+              "status": "Completed"
+            },
+            {
+              "name": "ERICK PROTAZIO DOMINGUES",
+              "id": "p6",
+              "status": "Completed"
+            },
+            {
+              "name": "Willian Tadao Kitagaki",
+              "id": "p3",
+              "status": "Completed"
+            }
+          ]
+        },
+        {
+          "table": 2,
+          "status": "Completed",
+          "winner_id": "p1",
+          "winner": "Arthur Alves Sartori",
+          "players": [
+            {
+              "name": "Arthur Alves Sartori",
+              "id": "p1",
+              "status": "Completed"
+            },
+            {
+              "name": "Borini",
+              "id": "p8",
+              "status": "Completed"
+            },
+            {
+              "name": "Fernando Boone da Fonseca",
+              "id": "p7",
+              "status": "Completed"
+            },
+            {
+              "name": "Adailton Souza",
+              "id": "p5",
+              "status": "Completed"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

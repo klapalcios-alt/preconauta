@@ -605,6 +605,16 @@
         }));
       }
 
+      // Data do ban de cada deck (deck_stats.banido_desde, calculada no backend).
+      function mapBanDates(data) {
+        const map = new Map();
+        (Array.isArray(data?.deck_stats) ? data.deck_stats : []).forEach((row) => {
+          const name = row.deck_name_en || row.deck_name_pt;
+          if (name && row.banido_desde) map.set(String(name).trim(), row.banido_desde);
+        });
+        return map;
+      }
+
       function mergeBans(computed, fixed) {
         const byName = new Map(computed.map((d) => [d.deckName, d]));
         fixed.forEach((d) => byName.set(d.deckName, d));
@@ -856,6 +866,7 @@
         const [baseDecks, setBaseDecks] = useState([]);
         const [allMatches, setAllMatches] = useState([]);
         const [fixedBans, setFixedBans] = useState([]);
+        const [banDates, setBanDates] = useState(new Map());
         const [matchesData, setMatchesData] = useState([]);
         const [eventOptions, setEventOptions] = useState([]);
         const [selectedEvents, setSelectedEvents] = useState([]);
@@ -885,6 +896,7 @@
               setBaseDecks(list);
               setAllMatches(matches);
               setFixedBans(mapFixedBans(data));
+              setBanDates(mapBanDates(data));
               setEventOptions(buildEventOptions(matches));
               setSelectedEvents([]);
               setUpdatedAt(siteUpdatedDate(data));
@@ -975,8 +987,11 @@
             const d = parseDateYYYYMMDD(m?.start_date);
             return d && d < banCutoffDate;
           });
-          return mergeBans(buildDeckStatsFromMatches(historicalMatches).filter((d) => d.is_banned), fixedBans);
-        }, [allMatches, banCutoffDate, fixedBans]);
+          const computed = buildDeckStatsFromMatches(historicalMatches)
+            .filter((d) => d.is_banned)
+            .map((d) => ({ ...d, banido_desde: banDates.get(d.deckName) || null }));
+          return mergeBans(computed, fixedBans);
+        }, [allMatches, banCutoffDate, fixedBans, banDates]);
 
         const totalPages = Math.max(1, Math.ceil(sortedDecks.length / pageSize));
 
