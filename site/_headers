@@ -1,0 +1,18 @@
+# Regras de cache da Netlify.
+# Dados da liga: o navegador sempre confere se há versão nova (atualiza assim que você publica).
+/data/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# CSS e JS levam ?v=N no endereço; troque o N ao mudar o código para forçar a atualização.
+/assets/css/*
+  Cache-Control: public, max-age=86400
+/assets/js/*
+  Cache-Control: public, max-age=86400
+
+# Imagens quase nunca mudam.
+/assets/img/*
+  Cache-Control: public, max-age=604800
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

@@ -41,6 +41,10 @@ try {
 
     python scripts/sync_topdeck.py
     if ($LASTEXITCODE -ne 0) { throw "Falha no sync_topdeck.py" }
+
+    # Monta a pasta Netlify/ (site + dados enxutos), pronta para arrastar na Netlify.
+    python scripts/build_netlify.py
+    if ($LASTEXITCODE -ne 0) { throw "Falha no build_netlify.py" }
 } finally {
     if ($Offline) { Remove-Item Env:TOPDECK_OFFLINE -ErrorAction SilentlyContinue }
     if ($Eventos) { Remove-Item Env:TOPDECK_REFRESH -ErrorAction SilentlyContinue }

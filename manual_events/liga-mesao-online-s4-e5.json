@@ -1,0 +1,220 @@
+{
+  "TID": "liga-mesao-online-s4-e5",
+  "tournamentName": "Liga Mesão Online S4-E5",
+  "swissNum": 2,
+  "startDate": 1796299200,
+  "game": "Magic: The Gathering",
+  "format": "EDH",
+  "topCut": 0,
+  "manual": true,
+  "manualNote": "Evento nao registrado na TopDeck; dados lancados manualmente (03/12/2026).",
+  "standings": [
+    {
+      "name": "Arthur Alves Sartori",
+      "id": "libT7XijodgZarWJzvI2XAuOuHA3",
+      "decklist": "https://moxfield.com/decks/g9rcUGSiR02aO2Ozof0rNA",
+      "standing": 1,
+      "points": 4,
+      "winRate": 0.5,
+      "opponentWinRate": 0.2
+    },
+    {
+      "name": "Carbeauty",
+      "id": "5R0SiLwKayYFobzS7glQMry4L0n1",
+      "decklist": "https://moxfield.com/decks/Fh99bHrQZ0KLu34C2JXu5w",
+      "standing": 2,
+      "points": 3,
+      "winRate": 0.5,
+      "opponentWinRate": 0.26
+    },
+    {
+      "name": "Willian Tadao Kitagaki",
+      "id": "4IeILiNFPfV0cRiuFycfMMz3ij53",
+      "decklist": "https://moxfield.com/decks/t7xwVLf9aU-o3qTEixtOfw",
+      "standing": 2,
+      "points": 3,
+      "winRate": 0.5,
+      "opponentWinRate": 0.26
+    },
+    {
+      "name": "Marcos Sartori",
+      "id": "acPzp7KVy0hlFYtBmjn5Ss9thRS2",
+      "decklist": "https://moxfield.com/decks/ZjBxTiLjEkmaQ9mhgSaOZA",
+      "standing": 4,
+      "points": 1,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133
+    },
+    {
+      "name": "Adailton Souza",
+      "id": "RspCWCnkhJTXcoqToeuy979dncG2",
+      "decklist": "https://moxfield.com/decks/igKb7qATmkmYaX3M7hB4Sg",
+      "standing": 5,
+      "points": 1,
+      "winRate": 0.0,
+      "opponentWinRate": 0.2933
+    },
+    {
+      "name": "ERICK PROTAZIO DOMINGUES",
+      "id": "tL38dYrZd0gEUpgqjHewa5FUtrM2",
+      "decklist": "https://moxfield.com/decks/ht3IDMDxnU2VOMi7MAhtFg",
+      "standing": 6,
+      "points": 0,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133
+    },
+    {
+      "name": "Fernando Boone da Fonseca",
+      "id": "WeYnuGWpuSNbmT24hHSlsyNT7ld2",
+      "decklist": "https://moxfield.com/decks/bZRE5zbegUGpfdrIdx8-UQ",
+      "standing": 6,
+      "points": 0,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133
+    },
+    {
+      "name": "Borini",
+      "id": "RXowmadPofQ7CIkSe0oKcvay3nq1",
+      "decklist": "https://moxfield.com/decks/GqSQ24NIJkq-144dkab-HQ",
+      "standing": 6,
+      "points": 0,
+      "winRate": 0.0,
+      "opponentWinRate": 0.4133
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "tables": [
+        {
+          "table": 1,
+          "status": "Completed",
+          "winner": null,
+          "winner_id": null,
+          "players": [
+            {
+              "name": "Arthur Alves Sartori",
+              "id": "libT7XijodgZarWJzvI2XAuOuHA3",
+              "decklist": "https://moxfield.com/decks/g9rcUGSiR02aO2Ozof0rNA",
+              "status": "Draw"
+            },
+            {
+              "name": "Adailton Souza",
+              "id": "RspCWCnkhJTXcoqToeuy979dncG2",
+              "decklist": "https://moxfield.com/decks/igKb7qATmkmYaX3M7hB4Sg",
+              "status": "Draw"
+            },
+            {
+              "name": "Marcos Sartori",
+              "id": "acPzp7KVy0hlFYtBmjn5Ss9thRS2",
+              "decklist": "https://moxfield.com/decks/ZjBxTiLjEkmaQ9mhgSaOZA",
+              "status": "Draw"
+            },
+            {
+              "name": "ERICK PROTAZIO DOMINGUES",
+              "id": "tL38dYrZd0gEUpgqjHewa5FUtrM2",
+              "decklist": "https://moxfield.com/decks/ht3IDMDxnU2VOMi7MAhtFg",
+              "status": "Completed"
+            }
+          ]
+        },
+        {
+          "table": 2,
+          "status": "Completed",
+          "winner": "Willian Tadao Kitagaki",
+          "winner_id": "4IeILiNFPfV0cRiuFycfMMz3ij53",
+          "players": [
+            {
+              "name": "Willian Tadao Kitagaki",
+              "id": "4IeILiNFPfV0cRiuFycfMMz3ij53",
+              "decklist": "https://moxfield.com/decks/t7xwVLf9aU-o3qTEixtOfw"
+            },
+            {
+              "name": "Carbeauty",
+              "id": "5R0SiLwKayYFobzS7glQMry4L0n1",
+              "decklist": "https://moxfield.com/decks/Fh99bHrQZ0KLu34C2JXu5w"
+            },
+            {
+              "name": "Fernando Boone da Fonseca",
+              "id": "WeYnuGWpuSNbmT24hHSlsyNT7ld2",
+              "decklist": "https://moxfield.com/decks/bZRE5zbegUGpfdrIdx8-UQ"
+            },
+            {
+              "name": "Borini",
+              "id": "RXowmadPofQ7CIkSe0oKcvay3nq1",
+              "decklist": "https://moxfield.com/decks/GqSQ24NIJkq-144dkab-HQ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "tables": [
+        {
+          "table": 1,
+          "status": "Completed",
+          "winner": "Carbeauty",
+          "winner_id": "5R0SiLwKayYFobzS7glQMry4L0n1",
+          "players": [
+            {
+              "name": "Carbeauty",
+              "id": "5R0SiLwKayYFobzS7glQMry4L0n1",
+              "decklist": "https://moxfield.com/decks/Fh99bHrQZ0KLu34C2JXu5w"
+            },
+            {
+              "name": "Marcos Sartori",
+              "id": "acPzp7KVy0hlFYtBmjn5Ss9thRS2",
+              "decklist": "https://moxfield.com/decks/ZjBxTiLjEkmaQ9mhgSaOZA"
+            },
+            {
+              "name": "ERICK PROTAZIO DOMINGUES",
+              "id": "tL38dYrZd0gEUpgqjHewa5FUtrM2",
+              "decklist": "https://moxfield.com/decks/ht3IDMDxnU2VOMi7MAhtFg"
+            },
+            {
+              "name": "Willian Tadao Kitagaki",
+              "id": "4IeILiNFPfV0cRiuFycfMMz3ij53",
+              "decklist": "https://moxfield.com/decks/t7xwVLf9aU-o3qTEixtOfw"
+            }
+          ]
+        },
+        {
+          "table": 2,
+          "status": "Completed",
+          "winner": "Arthur Alves Sartori",
+          "winner_id": "libT7XijodgZarWJzvI2XAuOuHA3",
+          "players": [
+            {
+              "name": "Arthur Alves Sartori",
+              "id": "libT7XijodgZarWJzvI2XAuOuHA3",
+              "decklist": "https://moxfield.com/decks/g9rcUGSiR02aO2Ozof0rNA"
+            },
+            {
+              "name": "Borini",
+              "id": "RXowmadPofQ7CIkSe0oKcvay3nq1",
+              "decklist": "https://moxfield.com/decks/GqSQ24NIJkq-144dkab-HQ"
+            },
+            {
+              "name": "Fernando Boone da Fonseca",
+              "id": "WeYnuGWpuSNbmT24hHSlsyNT7ld2",
+              "decklist": "https://moxfield.com/decks/bZRE5zbegUGpfdrIdx8-UQ"
+            },
+            {
+              "name": "Adailton Souza",
+              "id": "RspCWCnkhJTXcoqToeuy979dncG2",
+              "decklist": "https://moxfield.com/decks/igKb7qATmkmYaX3M7hB4Sg"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "data": {
+    "tid": "liga-mesao-online-s4-e5",
+    "name": "Liga Mesão Online S4-E5",
+    "game": "Magic: The Gathering",
+    "format": "EDH",
+    "startDate": 1796299200
+  }
+}

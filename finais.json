@@ -1,0 +1,34 @@
+{
+  "2026": {
+    "closed": true,
+    "leagues": {
+      "presencial": null,
+      "online": {
+        "champion": "Marcos Sartori",
+        "winners": ["Willian Tadao Kitagaki", "Marcos Sartori", "Arthur Alves Sartori", "Marcos Sartori", null],
+        "decks": {
+          "Marcos Sartori": [["Jeskai Striker"], ["Sultai Arisen"], ["Multiverse Reforged"], ["Reign of Dragons"], ["Festa dos Planeswalker"]],
+          "Arthur Alves Sartori": [["Scions & Spellcraft"], ["Silverquill Influence"], ["Tricky Terrain"], ["Veloci-E-Rápido"], ["Jeskai Striker"]],
+          "Willian Tadao Kitagaki": [["Federation Fleet"], ["Revival Trance"], ["Doom Prevails"], ["Scions & Spellcraft"], ["We Are The Borg"]],
+          "Marcelo Fernández Baca dos Santos": [["Death Toll"], ["Sultai Arisen"], ["Tricky Terrain"], ["Dance of the Elements"], ["Quandrix Unlimited"]]
+        }
+      },
+      "presencial2x2": {
+        "champion": "Metusa & Rudzzt",
+        "winners": ["Metusa & Rudzzt", "Metusa & Rudzzt"],
+        "decks": {
+          "Metusa & Rudzzt": [["Death Toll", "Revenant Recon"], ["Massacre dos Maestros", "Legado das Lendas"]],
+          "Melk & Sônia": [["Performance de Prismari", "Veloci-E-Rápido"], ["Family Matters", "Veloci-E-Rápido"]]
+        }
+      },
+      "online2x2": {
+        "champion": "Jorel & Martin",
+        "winners": ["Bauer & Langa", "Jorel & Martin", "Jorel & Martin"],
+        "decks": {
+          "Jorel & Martin": [["Operação dos Obscura", "Doom Prevails"], ["Silverquill Influence", "Wakanda Forever"], ["Içar Velas", "Multiverse Reforged"]],
+          "Bauer & Langa": [["Içar Velas", "Scions & Spellcraft"], ["Veloci-E-Rápido", "Temur Roar"], ["Veloci-E-Rápido", "Temur Roar"]]
+        }
+      }
+    }
+  }
+}

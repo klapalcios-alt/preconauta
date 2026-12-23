@@ -25,6 +25,7 @@ DEFAULT_LEAGUE = "presencial"
 TEAM_MAP_2X2_PATH = "Team_map_2x2.csv"
 DECK_MAP_PATH = "Deck_map.csv"
 DECK_ALIASES_PATH = "deck_aliases.json"
+MANUAL_EVENTS_DIR = "manual_events"
 TOPDECK_MAX_RETRIES = 5
 TOPDECK_BASE_BACKOFF_SECONDS = 1.5
 TOPDECK_MAX_BACKOFF_SECONDS = 45.0
@@ -228,6 +229,15 @@ def load_event_data(tid: str, raw_path: str, offline_mode: bool, use_cache: bool
     def write_raw(payload):
         with open(raw_path, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=2)
+
+    # Evento que nao ficou registrado na TopDeck: manual_events/<tid>.json (mesmo formato da API)
+    # tem prioridade sobre a API e sobre o RAW, em qualquer modo.
+    manual_path = os.path.join(MANUAL_EVENTS_DIR, f"{tid}.json")
+    if os.path.exists(manual_path):
+        with open(manual_path, "r", encoding="utf-8-sig") as f:
+            data = json.load(f)
+        print(f"Evento manual carregado para {tid} ({manual_path}).")
+        return data
 
     if offline_mode or (use_cache and os.path.exists(raw_path)):
         if not os.path.exists(raw_path):
@@ -1432,12 +1442,15 @@ def parse_event(tid: str, data: dict, aliases: dict, deck_map: dict, offline_mod
                 is_winner = (winner_id is not None and pid == winner_id) or bool(
                     winner_norm and winner_norm == normalize_player_name(pname)
                 )
+                # Status do jogador ("Draw"/"Completed") vale no lugar do da mesa: permite empate
+                # parcial (ex.: 3 empatam e o 4o perde), usado nos eventos manuais.
+                player_status = p.get("status") or status
                 ctx["matches"].append({
                     **base,
                     "month": mkey,
                     "round": round_no,
                     "table": table_no,
-                    "status": status,
+                    "status": player_status,
                     "winner_id": winner_id,
                     "winner_name": winner_name,
                     "player_id": pid,

@@ -9,3 +9,10 @@ __pycache__/
 .venv/
 .qodo/
 data/raw/
+
+# Gerada por scripts/build_netlify.py (copia de site/ + dados enxutos); recrie quando quiser.
+Netlify/
+dist/
+
+# Relatorio privado (quem jogou com deck banido): nao publicar.
+relatorios/

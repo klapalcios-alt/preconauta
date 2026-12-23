@@ -6,9 +6,10 @@ Atualizado em: 2026-03-06
 
 ## 1) Visao geral
 
-- Tipo de projeto: site estatico (HTML + React UMD + Babel no browser) + pipeline Python para ingestao/sincronizacao.
+- Tipo de projeto: site estatico (HTML + JavaScript puro em modulos ES, sem React) + pipeline Python para ingestao/sincronizacao.
 - Fonte de dados: Topdeck API.
-- Saida final usada no front: `data/<league>/site.json`.
+- Saida final usada no front: `data/<league>/site.json`, convertido para uma versao enxuta por `scripts/build_netlify.py`, que monta a pasta `Netlify/` publicada (ver README, secao "Publicação na Netlify").
+- Toda a logica de pontuacao do front fica em `site/assets/js/core.js` (espelha `compute_quarterly_points()` do Python).
 - Ligas suportadas: `presencial` e `online`.
 - Parametro de roteamento no front: `?league=presencial|online`.
 - Estado atual de eventos em `events.json`: 8 eventos (5 presencial, 3 online).
