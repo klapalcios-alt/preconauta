@@ -210,7 +210,7 @@ Código:
 - `site/assets/js/pages/*.js`: uma página por arquivo.
 - `site/assets/css/style.css`: estilo único, tema claro/escuro.
 
-Ao mudar CSS ou JS, troque o `?v=13` (em todos os HTML e imports) por um número novo para os
+Ao mudar CSS ou JS, troque o `?v=14` (em todos os HTML e imports) por um número novo para os
 navegadores baixarem a versão nova.
 
 ## Publicação na Netlify

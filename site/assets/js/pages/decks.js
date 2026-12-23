@@ -1,6 +1,6 @@
 // Decks: metagame do período, banidos, decks em risco e tabela completa.
-import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, deckTable, banStatus, pageUrl } from "../core.js?v=13";
-import { renderShell, pageHead, renderFilters, sortableTable, wrCell, strengthCell, statusBadge, esc, pct, plural, dateBr, showError, deckLabel, isUrl, kpi, tip, TIPS } from "../ui.js?v=13";
+import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, deckTable, banStatus, pageUrl } from "../core.js?v=14";
+import { renderShell, pageHead, renderFilters, sortableTable, wrCell, strengthCell, statusBadge, esc, pct, plural, dateBr, showError, deckLabel, isUrl, kpi, tip, TIPS } from "../ui.js?v=14";
 
 const league = currentLeague();
 const cfg = LEAGUES[league];

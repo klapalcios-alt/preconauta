@@ -2,8 +2,8 @@
 // Mesão: mesa final com o campeão de cada trimestre (4 jogadores).
 // 2x2: semifinais — campeã do 1º tri x campeã do 2º tri e campeã do 3º tri x campeã do 4º tri.
 // Com o resultado lançado em finais.json, a página abre com o campeão e o placar jogo a jogo.
-import { LEAGUES, currentLeague, loadLeague, readPeriod, playerTable, teamTable, quarterFinalists, pairRecord, sideDecks, deckTable, deckDetail, banStatus, strength, pageUrl, seasonClosed, seasonFinal } from "../core.js?v=13";
-import { renderShell, pageHead, esc, pct, plural, showError, deckLabel, statusBadge, tip, TIPS, strengthCell, deckArt, artImg, initials, foil, icon } from "../ui.js?v=13";
+import { LEAGUES, currentLeague, loadLeague, readPeriod, playerTable, teamTable, quarterFinalists, pairRecord, sideDecks, deckTable, deckDetail, banStatus, strength, pageUrl, seasonClosed, seasonFinal } from "../core.js?v=14";
+import { renderShell, pageHead, esc, pct, plural, showError, deckLabel, statusBadge, tip, TIPS, strengthCell, deckArt, artImg, initials, foil, icon } from "../ui.js?v=14";
 
 const league = currentLeague();
 const cfg = LEAGUES[league];
@@ -142,7 +142,7 @@ try {
     app.innerHTML = `
       ${pageHead(league, `Final ${year}`, ctx.updated)}
       <p class="muted" style="max-width:70ch;margin:-4px 0 22px">${final
-        ? "Os classificados de cada trimestre disputaram o título na mesma mesa. Venceu quem ganhou mais jogos."
+        ? `Os classificados de cada trimestre disputaram o título na mesma mesa, em melhor de ${final.total}: quem vencesse ${final.sides[0].wins} jogos primeiro era campeão.`
         : closed
           ? "Temporada encerrada: os quatro finalistas estão definidos. O resultado da final ainda não foi publicado."
           : "Os campeões de cada trimestre se enfrentam na mesa final. Quem vencer leva a temporada. Trimestre em andamento mostra o líder atual."}</p>

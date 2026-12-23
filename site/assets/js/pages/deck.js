@@ -1,6 +1,6 @@
 // Detalhe do deck: win rate contra cada deck adversário, quem pilota melhor e uso por mês.
-import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, deckTable, deckDetail, banStatus, pageUrl, monthName } from "../core.js?v=13";
-import { renderShell, renderFilters, sortableTable, wrCell, strengthCell, statusBadge, esc, pct, plural, dateBr, showError, notice, deckLabel, isUrl, safeUrl, artUrl, icon, tip, TIPS } from "../ui.js?v=13";
+import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, deckTable, deckDetail, banStatus, pageUrl, monthName } from "../core.js?v=14";
+import { renderShell, renderFilters, sortableTable, wrCell, strengthCell, statusBadge, esc, pct, plural, dateBr, showError, notice, deckLabel, isUrl, safeUrl, artUrl, icon, tip, TIPS } from "../ui.js?v=14";
 
 const league = currentLeague();
 const cfg = LEAGUES[league];

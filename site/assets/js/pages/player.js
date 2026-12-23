@@ -1,6 +1,6 @@
 // Jogador: pontos evento a evento (o que contou e o que foi descartado), decks e confrontos diretos.
-import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, playerTable, playerEvents, playerDecks, headToHead, resolvePlayer, pageUrl } from "../core.js?v=13";
-import { renderShell, renderFilters, sortableTable, wrCell, strengthCell, tip, TIPS, esc, pct, dateBr, plural, initials, showError, notice, deckLabel, icon, deckArt, artImg } from "../ui.js?v=13";
+import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, playerTable, playerEvents, playerDecks, headToHead, resolvePlayer, pageUrl } from "../core.js?v=14";
+import { renderShell, renderFilters, sortableTable, wrCell, strengthCell, tip, TIPS, esc, pct, dateBr, plural, initials, showError, notice, deckLabel, icon, deckArt, artImg } from "../ui.js?v=14";
 
 const league = currentLeague();
 const cfg = LEAGUES[league];

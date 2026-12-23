@@ -1,5 +1,5 @@
 // Peças de interface reaproveitadas por todas as páginas.
-import { LEAGUES, LEAGUE_IDS, pageUrl, eventsInPeriod, writePeriod, monthName, seasonClosed, seasonFinal } from "./core.js?v=13";
+import { LEAGUES, LEAGUE_IDS, pageUrl, eventsInPeriod, writePeriod, monthName, seasonClosed, seasonFinal } from "./core.js?v=14";
 
 /* ---------- Texto e números ---------- */
 export const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

@@ -1,6 +1,6 @@
 // Classificação: líder, ranking, quem está em forma e a corrida pelos pontos.
-import { LEAGUES, LEAGUE_IDS, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, playerTable, inForm, pointsRace, deckTable, communityStats, pageUrl, seasonClosed } from "../core.js?v=13";
-import { renderShell, pageHead, renderFilters, sortableTable, lineChart, formCell, esc, pct, dec, dateBr, plural, icon, showError, deckLabel, isUrl, kpi, tip, TIPS, strengthCell, deckArt, artImg, foil, seasonStrip } from "../ui.js?v=13";
+import { LEAGUES, LEAGUE_IDS, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, playerTable, inForm, pointsRace, deckTable, communityStats, pageUrl, seasonClosed } from "../core.js?v=14";
+import { renderShell, pageHead, renderFilters, sortableTable, lineChart, formCell, esc, pct, dec, dateBr, plural, icon, showError, deckLabel, isUrl, kpi, tip, TIPS, strengthCell, deckArt, artImg, foil, seasonStrip } from "../ui.js?v=14";
 
 const league = currentLeague();
 const cfg = LEAGUES[league];

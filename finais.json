@@ -2,7 +2,16 @@
   "2026": {
     "closed": true,
     "leagues": {
-      "presencial": null,
+      "presencial": {
+        "champion": "André Romano",
+        "winners": ["Dellani", "André Romano", "Melquesedeque da Silva Rocha", "Pedro souza", "André Romano"],
+        "decks": {
+          "André Romano": [["Abzan Armor"], ["Conselho Élfico"], ["Blight Curse"], ["Counter Blitz"], ["Domine as Marés"]],
+          "Dellani": [["Exploradores das Profundezas"], ["Temur Roar"], ["Veloci-E-Rápido"], ["Festa dos Planeswalker"], ["Tricky Terrain"]],
+          "Melquesedeque da Silva Rocha": [["Unidade Resoluta"], ["Counter Blitz"], ["Abzan Armor"], ["Masmorras da Morte"], ["Tricky Terrain"]],
+          "Pedro souza": [["Peace Offering"], ["Blame Game"], ["The Fantastic Four"], ["Içar Velas"], ["Multiverse Reforged"]]
+        }
+      },
       "online": {
         "champion": "Marcos Sartori",
         "winners": ["Willian Tadao Kitagaki", "Marcos Sartori", "Arthur Alves Sartori", "Marcos Sartori", null],
@@ -25,7 +34,7 @@
         "champion": "Jorel & Martin",
         "winners": ["Bauer & Langa", "Jorel & Martin", "Jorel & Martin"],
         "decks": {
-          "Jorel & Martin": [["Operação dos Obscura", "Doom Prevails"], ["Silverquill Influence", "Wakanda Forever"], ["Içar Velas", "Multiverse Reforged"]],
+          "Jorel & Martin": [["Operação dos Obscura", "Doom Prevails"], ["Declaração de Platinopena", "Wakanda Forever"], ["Içar Velas", "Multiverse Reforged"]],
           "Bauer & Langa": [["Içar Velas", "Scions & Spellcraft"], ["Veloci-E-Rápido", "Temur Roar"], ["Veloci-E-Rápido", "Temur Roar"]]
         }
       }

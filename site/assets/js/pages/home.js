@@ -1,6 +1,6 @@
 // Home: escolha da liga, com uma prévia dos finalistas de cada uma.
-import { LEAGUES, LEAGUE_IDS, loadLeague, playerTable, teamTable, quarterFinalists, deckTable, pageUrl, seasonClosed, seasonFinal } from "../core.js?v=13";
-import { renderShell, esc, dateBr, deckArt, artImg, deckLabel, isUrl, icon } from "../ui.js?v=13";
+import { LEAGUES, LEAGUE_IDS, loadLeague, playerTable, teamTable, quarterFinalists, deckTable, pageUrl, seasonClosed, seasonFinal } from "../core.js?v=14";
+import { renderShell, esc, dateBr, deckArt, artImg, deckLabel, isUrl, icon } from "../ui.js?v=14";
 
 renderShell("index", null);
 const app = document.getElementById("app");

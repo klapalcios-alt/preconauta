@@ -1,6 +1,6 @@
 // Duplas (só ligas 2x2): ranking das duplas com os decks que cada uma usou.
-import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, teamTable, pointsRace, teamKeyOf, pageUrl, seasonClosed } from "../core.js?v=13";
-import { renderShell, pageHead, renderFilters, sortableTable, lineChart, formCell, esc, pct, dateBr, plural, icon, showError, notice, deckLabel, TIPS, deckArt, artImg, foil, seasonStrip } from "../ui.js?v=13";
+import { LEAGUES, currentLeague, loadLeague, readPeriod, periodTids, periodLabel, teamTable, pointsRace, teamKeyOf, pageUrl, seasonClosed } from "../core.js?v=14";
+import { renderShell, pageHead, renderFilters, sortableTable, lineChart, formCell, esc, pct, dateBr, plural, icon, showError, notice, deckLabel, TIPS, deckArt, artImg, foil, seasonStrip } from "../ui.js?v=14";
 
 const league = currentLeague();
 const cfg = LEAGUES[league];

@@ -1,6 +1,6 @@
 // Política de privacidade (texto fixo).
-import { isLeague } from "../core.js?v=13";
-import { renderShell, pageHead } from "../ui.js?v=13";
+import { isLeague } from "../core.js?v=14";
+import { renderShell, pageHead } from "../ui.js?v=14";
 
 const q = new URLSearchParams(location.search).get("league");
 const league = isLeague(q) ? q : null;
